@@ -10,16 +10,16 @@
     { "name": "observer-before", "parent": "root", "x": 5, "rotation": 150 },
     { "name": "observer-after", "parent": "root", "x": 5, "rotation": 150 },
     { "name": "relative", "parent": "root", "x": 5, "y": 11, "rotation": 30 },
-    { "name": "thigh", "parent": "root", "x": -15, "y": -10, "rotation": -75, "length": 20 },
-    { "name": "shin", "parent": "thigh", "x": 20, "rotation": -40, "length": 15 },
-    { "name": "foot", "parent": "shin", "x": 15 },
-    { "name": "goal", "parent": "root", "x": -7, "y": -32 },
+    { "name": "ik-base", "parent": "root", "x": -15, "y": -10, "rotation": -75, "length": 20 },
+    { "name": "ik-link", "parent": "ik-base", "x": 20, "rotation": -40, "length": 15 },
+    { "name": "ik-tip", "parent": "ik-link", "x": 15 },
+    { "name": "ik-target", "parent": "root", "x": -7, "y": -32 },
     { "name": "skin-joint", "parent": "root", "x": 20, "y": 25, "rotation": 100, "skin": true },
     { "name": "skin-driver", "parent": "root", "x": -10, "y": 15, "rotation": -169, "skin": true },
     { "name": "skin-tip", "parent": "skin-joint", "x": 10, "y": 3, "rotation": 27, "skin": true }
   ],
   "ik": [
-    { "name": "reach", "order": 0, "bones": ["thigh", "shin"], "target": "goal" }
+    { "name": "ik-chain", "order": 0, "bones": ["ik-base", "ik-link"], "target": "ik-target" }
   ],
   "transform": [
     {
@@ -57,13 +57,13 @@
     { "name": "extra", "bones": ["skin-tip", "skin-driver"], "transform": ["optional-tip", "optional-local"], "attachments": {} }
   ],
   "animations": {
-    "idle": {
+    "curved-mix": {
       "bones": {
         "driver": {
           "rotate": [{ "angle": 4, "curve": 0.25, "c2": 0.1, "c3": 0.8, "c4": 0.85 }, { "time": 1, "angle": 26 }],
           "translate": [{ "x": 4, "y": 2 }, { "time": 1, "x": 2, "y": 7 }]
         },
-        "goal": { "translate": [{ "x": 1, "y": -1 }, { "time": 1, "x": -6, "y": -2 }] },
+        "ik-target": { "translate": [{ "x": 1, "y": -1 }, { "time": 1, "x": -6, "y": -2 }] },
         "joint": {
           "rotate": [{ "angle": 0 }, { "time": 1, "angle": 7 }],
           "translate": [{ "x": 3, "y": 2 }, { "time": 1, "x": -2, "y": 0 }],
@@ -78,13 +78,13 @@
         ]
       }
     },
-    "walk": {
+    "stepped-mix": {
       "bones": {
         "driver": {
           "rotate": [{ "angle": 0 }, { "time": 1, "angle": 140 }, { "time": 2, "angle": 60 }],
           "scale": [{ "x": 1, "y": 1 }, { "time": 2, "x": 1.2, "y": 0.8 }]
         },
-        "goal": { "translate": [{ "x": 2, "y": -1 }, { "time": 1, "x": -4, "y": -6 }, { "time": 2, "x": 2, "y": -1 }] },
+        "ik-target": { "translate": [{ "x": 2, "y": -1 }, { "time": 1, "x": -4, "y": -6 }, { "time": 2, "x": 2, "y": -1 }] },
         "joint": { "rotate": [{ "angle": 0 }, { "time": 2, "angle": 40 }] },
         "skin-driver": { "rotate": [{ "angle": 0 }, { "time": 2, "angle": 35 }] }
       },
